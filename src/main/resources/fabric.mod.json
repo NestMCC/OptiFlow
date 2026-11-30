@@ -3,7 +3,7 @@
   "id": "optiflow",
   "version": "${version}",
   "name": "OptiFlow",
-  "description": "Lightweight client-side diagnostics for Minecraft Java. Measures tick timing, JVM heap usage, and garbage collection without forcing memory cleanup.",
+  "description": "Client-side performance diagnostics and configurable Auto-Optimize visual settings for Minecraft Java.",
   "authors": ["NestMCC"],
   "contact": {
     "sources": "https://github.com/NestMCC/OptiFlow"
