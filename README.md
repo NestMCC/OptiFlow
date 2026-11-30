@@ -1,6 +1,6 @@
 # OptiFlow
 
-OptiFlow is an experimental, client-side diagnostics mod for Minecraft Java Edition.
+OptiFlow is a client-side Fabric mod for Minecraft Java Edition. It combines lightweight performance diagnostics with a configurable visual Auto-Optimize preset.
 
 ## Current target
 
@@ -9,15 +9,36 @@ OptiFlow is an experimental, client-side diagnostics mod for Minecraft Java Edit
 - Fabric API 0.141.6+1.21.11
 - Java 21
 
-## Current development scope
+## Features
 
-The initial development build passively samples client tick duration and JVM heap / garbage-collector statistics. It does not force garbage collection, resize the heap, change Android memory settings, or promise an FPS increase.
+### Auto-Optimize
 
-The HUD and user-facing configuration are planned for later versions. Treat this as an early development build, not a finished performance optimizer.
+On client startup, OptiFlow can apply a conservative visual preset:
+
+- Turn clouds off when the current Minecraft options API supports it.
+- Turn entity shadows off.
+- Save the supported settings to Minecraft's options.
+- Update matching entries in `options.txt` without replacing unrelated settings.
+
+The first run creates `config/optiflow.properties`. Edit it to customize the behavior:
+
+```properties
+autoOptimize=true
+disableClouds=true
+disableEntityShadows=true
+```
+
+Set `autoOptimize=false` to disable automatic changes. Set either visual option to `false` to leave that setting unchanged. The mod does not change render distance, simulation distance, resolution, JVM arguments, allocated memory, or gameplay rules.
+
+### Diagnostics HUD
+
+The read-only diagnostics HUD displays FPS, average and P95 client tick time, heap usage, and slow/severe tick counts. Press **F8** to toggle it.
+
+The diagnostics are observational: OptiFlow does not force garbage collection or resize the JVM heap.
 
 ## Build
 
-Run `gradle build` with Gradle 9.x and Java 21. The GitHub Actions workflow builds the project and uploads the resulting JAR files as an artifact.
+Run `gradle build` with Gradle 9.x and Java 21. GitHub Actions builds the mod and uploads the JAR files as the `OptiFlow-JAR` artifact.
 
 ## License
 
