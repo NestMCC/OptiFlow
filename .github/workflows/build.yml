@@ -29,7 +29,7 @@ jobs:
         run: gradle --version
 
       - name: Build Mod
-        run: gradle --no-daemon clean build
+        run: gradle --no-daemon --no-configuration-cache clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
