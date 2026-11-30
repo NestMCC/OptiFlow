@@ -15,7 +15,7 @@ import java.util.Properties;
 
 /**
  * Applies a conservative visual preset from config/optiflow.properties.
- * The setting is opt-in through a local config value and never changes gameplay.
+ * Behavior is controlled by a local config file and never changes gameplay.
  */
 final class AutoOptimizer {
     private static final String CONFIG_FILE = "optiflow.properties";
