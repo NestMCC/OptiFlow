@@ -1,4 +1,3 @@
-
 name: Build OptiFlow
 
 on:
@@ -26,8 +25,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Show Gradle version
+        run: gradle --version
+
       - name: Build Mod
-        run: chmod +x gradlew && ./gradlew build
+        run: gradle --no-daemon clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
@@ -35,4 +37,3 @@ jobs:
           name: OptiFlow-JAR
           path: build/libs/*.jar
           if-no-files-found: error
-          
