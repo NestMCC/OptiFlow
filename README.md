@@ -38,7 +38,7 @@ The diagnostics are observational: OptiFlow does not force garbage collection or
 
 ## Build
 
-Run `gradle build` with Gradle 9.x and Java 21. GitHub Actions builds the mod and uploads the JAR files as the `OptiFlow-JAR` artifact.
+Run `gradle build` with Gradle 9.x and Java 25 or newer because the current Fabric Loom snapshot requires Java 25 to run. The mod is still compiled with Java 21 bytecode (`options.release = 21`) for Minecraft 1.21.11 compatibility. GitHub Actions builds the mod and uploads the JAR files as the `OptiFlow-JAR` artifact.
 
 ## License
 
