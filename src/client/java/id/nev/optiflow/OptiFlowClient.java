@@ -9,8 +9,8 @@ import org.slf4j.LoggerFactory;
 /**
  * OptiFlow client entry point.
  *
- * This first development build is deliberately observational: it records
- * performance information and does not alter Minecraft or JVM settings.
+ * This build is observational: it displays performance information and does
+ * not alter Minecraft or JVM settings.
  */
 public final class OptiFlowClient implements ClientModInitializer {
     public static final String MOD_ID = "optiflow";
@@ -21,6 +21,7 @@ public final class OptiFlowClient implements ClientModInitializer {
         ClientDiagnostics diagnostics = new ClientDiagnostics();
         ClientTickEvents.START_CLIENT_TICK.register(diagnostics::onTickStart);
         ClientTickEvents.END_CLIENT_TICK.register(diagnostics::onTickEnd);
-        LOGGER.info("OptiFlow initialized. Passive client diagnostics are enabled.");
+        OptiFlowHud.register(diagnostics);
+        LOGGER.info("OptiFlow initialized. Diagnostics HUD is enabled.");
     }
 }
