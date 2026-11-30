@@ -29,15 +29,24 @@ public final class OptiFlowClient implements ClientModInitializer {
         LOGGER.info("OptiFlow initialized. Press F8 to toggle the diagnostics HUD.");
     }
 
+    private boolean isF8Down(net.minecraft.client.Minecraft client) {
+        try {
+            java.lang.reflect.Field windowHandle = client.getWindow().getClass().getDeclaredField("window");
+            windowHandle.setAccessible(true);
+            long handle = windowHandle.getLong(client.getWindow());
+            return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_F8) == GLFW.GLFW_PRESS;
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            LOGGER.debug("Could not read the GLFW window handle for the F8 HUD toggle.", exception);
+            return false;
+        }
+    }
+
     private void handleHudToggle(net.minecraft.client.Minecraft client) {
         if (client.getWindow() == null) {
             return;
         }
 
-        boolean f8Down = GLFW.glfwGetKey(
-                client.getWindow().getWindow(),
-                GLFW.GLFW_KEY_F8
-        ) == GLFW.GLFW_PRESS;
+        boolean f8Down = isF8Down(client);
 
         if (f8Down && !f8WasDown) {
             OptiFlowHud.toggle();
