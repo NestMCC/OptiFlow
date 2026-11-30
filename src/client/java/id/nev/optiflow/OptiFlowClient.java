@@ -2,7 +2,7 @@ package id.nev.optiflow;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-
+import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,12 +16,31 @@ public final class OptiFlowClient implements ClientModInitializer {
     public static final String MOD_ID = "optiflow";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+    private boolean f8WasDown;
+
     @Override
     public void onInitializeClient() {
         ClientDiagnostics diagnostics = new ClientDiagnostics();
         ClientTickEvents.START_CLIENT_TICK.register(diagnostics::onTickStart);
         ClientTickEvents.END_CLIENT_TICK.register(diagnostics::onTickEnd);
         OptiFlowHud.register(diagnostics);
-        LOGGER.info("OptiFlow initialized. Diagnostics HUD is enabled.");
+        ClientTickEvents.END_CLIENT_TICK.register(client -> handleHudToggle(client));
+        LOGGER.info("OptiFlow initialized. Press F8 to toggle the diagnostics HUD.");
+    }
+
+    private void handleHudToggle(net.minecraft.client.Minecraft client) {
+        if (client.getWindow() == null) {
+            return;
+        }
+
+        boolean f8Down = GLFW.glfwGetKey(
+                client.getWindow().getWindow(),
+                GLFW.GLFW_KEY_F8
+        ) == GLFW.GLFW_PRESS;
+
+        if (f8Down && !f8WasDown) {
+            OptiFlowHud.toggle();
+        }
+        f8WasDown = f8Down;
     }
 }
