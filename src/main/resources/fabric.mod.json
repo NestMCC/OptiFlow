@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "optiflow",
+  "version": "${version}",
+  "name": "OptiFlow",
+  "description": "Lightweight client-side diagnostics for Minecraft Java. Measures tick timing, JVM heap usage, and garbage collection without forcing memory cleanup.",
+  "authors": ["NestMCC"],
+  "contact": {
+    "sources": "https://github.com/NestMCC/OptiFlow"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "id.nev.optiflow.OptiFlowClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
