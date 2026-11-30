@@ -20,6 +20,7 @@ public final class OptiFlowClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        AutoOptimizer.register();
         ClientDiagnostics diagnostics = new ClientDiagnostics();
         ClientTickEvents.START_CLIENT_TICK.register(diagnostics::onTickStart);
         ClientTickEvents.END_CLIENT_TICK.register(diagnostics::onTickEnd);
